@@ -1,0 +1,327 @@
+.scan-panel {
+  padding: 32px;
+  overflow-y: auto;
+  max-height: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.panel-title {
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 32px;
+  text-align: center;
+  font-family: 'Racing Sans One', sans-serif;
+  letter-spacing: 6px;
+}
+
+.scan-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-label {
+  font-size: 14px;
+  color: rgba(255, 107, 0, 0.95);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Roboto Mono', monospace;
+}
+
+.speed-input {
+  padding: 18px 22px;
+  background: rgba(13, 13, 13, 0.98);
+  border: 1.5px solid rgba(255, 107, 0, 0.7);
+  border-radius: 14px;
+  color: #ff6b00;
+  font-size: 14px;
+  font-family: 'Roboto Mono', monospace;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.speed-input:focus {
+  outline: none;
+  border-color: rgba(255, 107, 0, 1);
+  box-shadow: 
+    0 0 40px rgba(255, 107, 0, 0.8),
+    inset 0 0 35px rgba(255, 107, 0, 0.15);
+  background: rgba(13, 13, 13, 1);
+}
+
+.speed-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tool-btn {
+  padding: 12px 18px;
+  background: rgba(13, 13, 13, 0.9);
+  border: 1.5px solid rgba(255, 107, 0, 0.6);
+  border-radius: 10px;
+  color: rgba(255, 107, 0, 0.9);
+  font-size: 12px;
+  font-weight: 400;
+  font-family: 'Roboto Mono', monospace;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tool-btn:hover {
+  border-color: rgba(255, 107, 0, 0.9);
+  box-shadow: 0 0 25px rgba(255, 107, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+.tool-btn.active {
+  background: rgba(255, 107, 0, 0.25);
+  border-color: #ff6b00;
+  color: #ff6b00;
+  box-shadow: 0 0 30px rgba(255, 107, 0, 0.9);
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  color: rgba(255, 107, 0, 0.95);
+  font-size: 14px;
+  font-family: 'Roboto Mono', monospace;
+  padding: 14px 18px;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+  border: 1.5px solid transparent;
+}
+
+.checkbox-label:hover {
+  background: rgba(255, 107, 0, 0.18);
+  border-color: rgba(255, 107, 0, 0.6);
+}
+
+.speed-checkbox {
+  width: 26px;
+  height: 26px;
+  appearance: none;
+  background: rgba(13, 13, 13, 0.98);
+  border: 2px solid rgba(255, 107, 0, 0.8);
+  border-radius: 7px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.6);
+}
+
+.speed-checkbox:checked {
+  background: rgba(255, 107, 0, 0.35);
+  border-color: #ff6b00;
+  box-shadow: 
+    0 0 35px rgba(255, 107, 0, 1),
+    inset 0 0 25px rgba(255, 107, 0, 0.3);
+}
+
+.speed-checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff6b00;
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 0 0 20px rgba(255, 107, 0, 1);
+}
+
+.speed-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  background: rgba(13, 13, 13, 0.98);
+  border-radius: 6px;
+  outline: none;
+  border: 1.5px solid rgba(255, 107, 0, 0.6);
+  position: relative;
+}
+
+.speed-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  background: #ff6b00;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 
+    0 0 25px rgba(255, 107, 0, 1),
+    0 0 50px rgba(255, 200, 0, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.speed-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.4);
+  box-shadow: 
+    0 0 40px rgba(255, 107, 0, 1),
+    0 0 80px rgba(255, 200, 0, 1);
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 22px;
+  background: rgba(13, 13, 13, 0.98);
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 107, 0, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 16px;
+  background: rgba(13, 13, 13, 1);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 107, 0, 0.6);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #ff6b00 0%,
+    #ffc800 50%,
+    #ff6b00 100%
+  );
+  border-radius: 8px;
+  transition: width 0.3s ease;
+  box-shadow: 
+    0 0 35px rgba(255, 107, 0, 1),
+    inset 0 0 25px rgba(255, 255, 255, 0.35);
+  animation: progress-speed 2.5s ease-in-out infinite;
+}
+
+@keyframes progress-speed {
+  0%, 100% { 
+    box-shadow: 
+      0 0 35px rgba(255, 107, 0, 1),
+      inset 0 0 25px rgba(255, 255, 255, 0.35);
+  }
+  50% { 
+    box-shadow: 
+      0 0 55px rgba(255, 107, 0, 1),
+      inset 0 0 35px rgba(255, 255, 255, 0.45);
+  }
+}
+
+.progress-text {
+  font-size: 16px;
+  color: #ff6b00;
+  font-weight: 400;
+  min-width: 65px;
+  text-align: right;
+  font-family: 'Roboto Mono', monospace;
+  text-shadow: 0 0 20px rgba(255, 107, 0, 1);
+}
+
+.scan-button {
+  padding: 22px 44px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 0, 0.35),
+    rgba(255, 200, 0, 0.3)
+  );
+  border: 2px solid rgba(255, 107, 0, 0.9);
+  border-radius: 16px;
+  color: #ff6b00;
+  font-size: 20px;
+  font-weight: 400;
+  font-family: 'Racing Sans One', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  backdrop-filter: blur(10px);
+  box-shadow: 
+    0 0 40px rgba(255, 107, 0, 0.7),
+    inset 0 0 35px rgba(255, 107, 0, 0.18);
+}
+
+.scan-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 0, 0.8),
+    rgba(255, 200, 0, 0.7)
+  );
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.scan-button:hover::before {
+  width: 550px;
+  height: 550px;
+}
+
+.scan-button:hover {
+  border-color: rgba(255, 107, 0, 1);
+  box-shadow: 
+    0 0 80px rgba(255, 107, 0, 1),
+    inset 0 0 60px rgba(255, 107, 0, 0.3);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.scan-button.pulsing {
+  animation: button-speed 2.5s ease-in-out infinite;
+}
+
+@keyframes button-speed {
+  0%, 100% {
+    box-shadow: 
+      0 0 45px rgba(255, 107, 0, 0.9),
+      inset 0 0 35px rgba(255, 107, 0, 0.2);
+    border-color: rgba(255, 107, 0, 1);
+  }
+  50% {
+    box-shadow: 
+      0 0 90px rgba(255, 107, 0, 1),
+      inset 0 0 70px rgba(255, 107, 0, 0.4);
+    border-color: #ffc800;
+  }
+}
+
+.scan-button:active {
+  transform: translateY(0);
+}
